@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Proudest Moment 💜</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #a855f7, #7e22ce);
+      color: white;
+      font-family: 'Pacifico', cursive;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 40px 20px 100px;
+      z-index: 2;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin: 20px 0;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+    }
+
+    p {
+      font-size: 1.5rem;
+      line-height: 1.8;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+      margin-bottom: 25px;
+    }
+
+    audio {
+      margin-top: 20px;
+      margin-bottom: 40px;
+    }
+
+    .gif-container {
+      margin-top: 40px;
+    }
+    .gif-container img {
+      width: 180px;
+      margin: 10px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -50px;
+      font-size: 24px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.7;
+      z-index: 1;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0.8; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Music -->
+    <p>🎶 Play this while reading, my love 💜</p>
+    <audio controls loop>
+      <source src="tay.mp3" type="audio/mpeg">
+      Your browser does not support audio.
+    </audio>
+
+    <!-- Message -->
+    <h1>💜 From the Proudest Girlfriend 💜</h1>
+    <p>
+      Alam mo love… habang binabasa ko yung list ng mga may honors kanina,  
+      grabe talaga yung kaba ko. Para akong kinakabahan sa exam,  
+      kasi pangalan mo lang talaga yung iniisip ko sa bawat pangalan na lumalabas.  
+      Sabi ko sa sarili ko, "sana andun siya, sana makita ko yung pangalan niya."  
+    </p>
+    <p>
+      Tapos nung nakita ko na andun ka… love, hindi ko mapigilan na maluha.  
+      Parang biglang gumaan lahat, parang sumabog yung puso ko sa sobrang tuwa at proud.  
+      Ang dami mong pinagdaanan, ang dami mong tiniis, at nakita ko kung gaano ka nagsipag,  
+      kung gaano ka nag-effort kahit mahirap at kahit minsan gusto mo nang sumuko.  
+      Kaya nung nakuha mo na, parang ako yung pinaka-proud na girlfriend sa buong mundo.  
+    </p>
+    <p>
+      Mahal, ikaw talaga yung greatest blessing ko.  
+      Sobrang proud ako sa’yo, hindi lang dahil sa achievements mo,  
+      kundi dahil ikaw ang ikaw—yung taong may malasakit, may puso, at may pangarap.  
+      Ang sarap sa pakiramdam na ikaw ang minamahal ko,  
+      at na may chance akong samahan ka sa journey mo habang tinutupad mo lahat ng ito.  
+      I’m so lucky to be yours. 💜  
+    </p>
+    <p>
+      Ayang, you are my greatest pride.  
+      At sa moment na ‘yon, habang hawak ko yung kaba at tuwa,  
+      all I could think of was how blessed I am to love someone like you.  
+      I love you so much, my love, sobra sobra. 💜  
+    </p>
+
+    <!-- GIFs -->
+    <div class="gif-container">
+      <img src="hehe.gif" alt="Cute Gif 1">
+      <img src="yey.gif" alt="Cute Gif 2">
+      <img src="mwa.gif" alt="Cute Gif 3">
+    </div>
+  </div>
+
+  <!-- Hearts generator -->
+  <script>
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      const colors = ["💜", "❤️", "💖", "💙", "💕"];
+      heart.innerHTML = colors[Math.floor(Math.random() * colors.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 20 + "px";
+      heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 500);
+  </script>
+</body>
+</html>

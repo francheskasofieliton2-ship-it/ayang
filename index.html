@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Ayang 💜</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive;
+      background: linear-gradient(135deg, #c084fc, #9333ea);
+      text-align: center;
+      color: white;
+      padding: 50px;
+      position: relative;
+      min-height: 100vh; /* scrollable kung mahaba */
+      overflow-x: hidden;
+    }
+
+    h1 { font-size: 3rem; margin-bottom: 20px; z-index: 2; position: relative; }
+    p {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      max-width: 750px;
+      margin: 0 auto 20px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 25px;
+      border-radius: 20px;
+      text-align: justify;
+      z-index: 2;
+      position: relative;
+    }
+    button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 20px;
+      background: white;
+      color: #6b21a8;
+      font-size: 1.2rem;
+      cursor: pointer;
+      margin-top: 20px;
+      z-index: 2;
+      position: relative;
+    }
+    button:hover {
+      background: #d8b4fe;
+      color: white;
+    }
+    img.gif { width: 150px; margin: 10px; border-radius: 15px; z-index: 2; position: relative; }
+
+    /* Floating Hearts */
+    .heart {
+      position: absolute;
+      bottom: -50px;
+      font-size: 24px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.7;
+      z-index: 1;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0.8; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>For My Ayang 💜</h1>
+
+  <p>
+    Bago tayo mag-proceed, gusto ko munang magsorry sa’yo, Ayang.  
+    Alam kong kanina, may mga nagawa o nasabi ako na nakasakit sa’yo kahit hindi ko naman intensyon.  
+    Kahit maliit lang, alam kong naapektuhan ka at hindi mo deserve ‘yon.  
+    Ang bigat sa puso ko na alam kong nakasakit ako sa taong pinaka-mahalaga sa’kin.
+  </p>
+
+  <p>
+    Ayang, I want to take responsibility for my mistake. Hindi ko itatanggi at hindi ko ipapasa sa iba,  
+    kasi I know na dapat ko itong akuin. Alam ko na minsan nadadapa ako,  
+    pero I promise na babangon ako at gagawin ang lahat para mas maging better ako para sa’yo.  
+    Kasi mahal na mahal kita, sobra. You loved me in the softest way,  
+    at gusto kong suklian ‘yon by loving you the best way I can.
+  </p>
+
+  <p>
+    Thank you kasi kahit hindi ako perfect, lagi mo pa rin akong minamahal.  
+    Alam kong hindi madali magmahal ng tulad kong may pagkukulang,  
+    pero lagi mong pinaparamdam sa’kin na enough ako, na worthy ako ng pagmamahal mo.  
+    At dahil doon, Ayang, I will always choose you,  
+    and I will always find ways kahit simpleng ganito lang—na mapasaya ka.
+  </p>
+
+  <p>
+    Sorry ulit, mahal. I love you so much, and I will keep loving you more each day. 💜  
+    You are my greatest blessing, my greatest love, and my safe place.  
+    Sana ma-feel mo sa simpleng effort na ito na ikaw lang at ikaw ang laman ng puso ko.  
+  </p>
+
+  <!-- Music player -->
+  <p style="margin-top:30px;">Please play the music 🎶</p>
+  <audio id="bgMusic" controls loop>
+    <source src="tay.mp3" type="audio/mpeg">
+  </audio>
+
+  <br>
+  <button onclick="goNext()">Continue 💜</button>
+
+  <div>
+    <img src="tg.png" class="gif">
+    <img src="kg.webp" class="gif">
+    <img src="y.gif" class="gif">
+  </div>
+
+  <!-- Hearts generator -->
+  <script>
+    function goNext() {
+      localStorage.setItem("selectedMusic", "tay.mp3");
+      window.location.href = "page2.html";
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+
+      // Randomize heart color
+      const colors = ["💜", "❤️", "💖", "💙", "💕"];
+      heart.innerHTML = colors[Math.floor(Math.random() * colors.length)];
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 20 + "px";
+      heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 500);
+  </script>
+</body>
+</html>
+
